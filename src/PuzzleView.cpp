@@ -1104,9 +1104,12 @@ void PuzzleView::drawRect(drawing *drawing, int x, int y, int width,
     auto *state = stateFrom(reinterpret_cast<frontend *>(drawing->handle));
     if (!state->painter)
         return;
+    const bool antialiasing = state->painter->testRenderHint(QPainter::Antialiasing);
+    state->painter->setRenderHint(QPainter::Antialiasing, false);
     state->painter->setPen(Qt::NoPen);
     state->painter->setBrush(colourFor(view, colour));
     state->painter->drawRect(x, y, width, height);
+    state->painter->setRenderHint(QPainter::Antialiasing, antialiasing);
 }
 
 void PuzzleView::drawLine(drawing *drawing, int x1, int y1, int x2, int y2,
