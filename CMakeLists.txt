@@ -79,7 +79,7 @@ qt_add_executable(kpuzzles
 )
 
 # Compile definitions and include paths for the vendored puzzle engines.
-target_compile_definitions(kpuzzles PRIVATE ${PUZZLES_COMPILE_DEFINITIONS})
+target_compile_definitions(kpuzzles PRIVATE ${PUZZLES_COMPILE_DEFINITIONS} VIVID_COLOURS)
 target_include_directories(kpuzzles PRIVATE
     "${PUZZLES_DIR}"
     "${GENERATED_PUZZLES_INCLUDE}"
